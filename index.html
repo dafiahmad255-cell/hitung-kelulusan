@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Hitung Kelulusan</title>
+
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER / BERANDA -->
+  <header class="hero-header" id="beranda">
+    <div class="container">
+      <nav class="topbar" aria-label="Navigasi Utama">
+        <a href="#beranda" class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-calculator"></i></span>
+          <span>HitungKelulusan</span>
+        </a>
+        <div class="nav-actions">
+          <a href="#form-section" class="nav-link">Kalkulator</a>
+          <a href="#panduan-section" class="nav-link">Cara Pakai</a>
+          <a href="#riwayat-section" class="nav-link">Riwayat</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Sistem Evaluasi Akademik Otomatis</span>
+        <h1>Aplikasi Hitung Kelulusan</h1>
+        <p class="hero-description">
+          Hitung nilai akhir dan status kelulusan siswa atau mahasiswa secara cepat, akurat, dan otomatis berdasarkan bobot nilai Tugas (20%), UTS (30%), UAS (40%), dan Praktik (10%) dengan batas kelulusan minimal 70.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#form-section" class="btn btn-primary" id="start-calc-btn">
+            <i class="fa-solid fa-play"></i> Mulai Menghitung Kelulusan
+          </a>
+          <a href="#panduan-section" class="btn btn-light">
+            <i class="fa-solid fa-circle-info"></i> Cara Penggunaan
+          </a>
+        </div>
+      </div>
+
+      <!-- CARA PENGGUNAAN -->
+      <div class="guide-strip" id="panduan-section">
+        <div class="guide-item">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Isi Identitas &amp; Nilai</strong>
+            <p>Masukkan nama, NIM/NIS, prodi/kelas, serta nilai (skala 0–100).</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Hitung Otomatis</strong>
+            <p>Sistem menghitung nilai akhir dengan bobot 20% + 30% + 40% + 10%.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Cek Hasil &amp; Cetak</strong>
+            <p>Lihat status LULUS (&ge; 70) atau TIDAK LULUS (&lt; 70), simpan riwayat, atau cetak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- FORM INPUT DATA & HASIL KELULUSAN -->
+    <section class="workspace-grid" id="form-section">
+      <!-- FORM INPUT -->
+      <div class="card form-card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-file-pen"></i> Form Input Data &amp; Nilai</h2>
+          <p>Isi seluruh data wajib (<span class="req">*</span>). Rentang nilai berlaku dari <strong>0 sampai 100</strong>.</p>
+        </div>
+
+        <div class="alert-box hidden" id="form-alert" role="alert">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span id="form-alert-text"></span>
+        </div>
+
+        <form id="graduation-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="student-name">Nama Siswa / Mahasiswa <span class="req">*</span></label>
+              <input type="text" id="student-name" name="studentName" placeholder="Contoh: Andi Saputra" />
+              <small class="field-error" id="err-name"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="student-id">NIM / NIS <span class="req">*</span></label>
+              <input type="text" id="student-id" name="studentId" placeholder="Contoh: 202401001" />
+              <small class="field-error" id="err-id"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="student-class">Program Studi / Kelas <span class="req">*</span></label>
+            <input type="text" id="student-class" name="studentClass" placeholder="Contoh: Sistem Informasi / XII IPA 1" />
+            <small class="field-error" id="err-class"></small>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="score-task">Nilai Tugas (Bobot 20%) <span class="req">*</span></label>
+              <input type="number" id="score-task" name="scoreTask" min="0" max="100" step="any" placeholder="0 - 100" />
+              <small class="field-error" id="err-task"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="score-uts">Nilai UTS (Bobot 30%) <span class="req">*</span></label>
+              <input type="number" id="score-uts" name="scoreUts" min="0" max="100" step="any" placeholder="0 - 100" />
+              <small class="field-error" id="err-uts"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="score-uas">Nilai UAS (Bobot 40%) <span class="req">*</span></label>
+              <input type="number" id="score-uas" name="scoreUas" min="0" max="100" step="any" placeholder="0 - 100" />
+              <small class="field-error" id="err-uas"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="score-practice">Nilai Praktik (Bobot 10% • Opsional)</label>
+              <input type="number" id="score-practice" name="scorePractice" min="0" max="100" step="any" placeholder="Kosongkan jika tidak ada (0)" />
+              <small class="field-error" id="err-practice"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="calculate-btn">
+              <i class="fa-solid fa-square-check"></i> Hitung Kelulusan
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-form-btn">
+              <i class="fa-solid fa-rotate-left"></i> Reset Formulir
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- HASIL KELULUSAN -->
+      <div class="card result-card" id="result-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-award"></i> Hasil Kelulusan</h2>
+          <p>Ringkasan komponen nilai, nilai akhir, dan status kelulusan.</p>
+        </div>
+
+        <div class="empty-result" id="empty-result">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <h3>Belum Ada Hasil Perhitungan</h3>
+          <p>Lengkapi data dan nilai pada formulir di samping, lalu tekan tombol <strong>Hitung Kelulusan</strong>.</p>
+        </div>
+
+        <div class="result-content hidden" id="result-content">
+          <div class="status-banner" id="status-banner">
+            <div>
+              <span class="status-label">Status Kelulusan</span>
+              <h3 id="res-status">LULUS</h3>
+            </div>
+            <div class="final-score-box">
+              <span>Nilai Akhir</span>
+              <strong id="res-final-score">0.00</strong>
+            </div>
+          </div>
+
+          <div class="result-details" id="printable-area">
+            <div class="detail-row">
+              <span>Nama Siswa / Mahasiswa</span>
+              <strong id="res-name">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>NIM / NIS</span>
+              <strong id="res-id">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>Program Studi / Kelas</span>
+              <strong id="res-class">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>Nilai Tugas (20%)</span>
+              <strong id="res-task">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>Nilai UTS (30%)</span>
+              <strong id="res-uts">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>Nilai UAS (40%)</span>
+              <strong id="res-uas">-</strong>
+            </div>
+            <div class="detail-row">
+              <span>Nilai Praktik (10%)</span>
+              <strong id="res-practice">-</strong>
+            </div>
+            <div class="detail-row highlight-row">
+              <span>Nilai Akhir</span>
+              <strong id="res-final-detail">-</strong>
+            </div>
+            <div class="detail-row highlight-row">
+              <span>Status Kelulusan</span>
+              <strong id="res-status-detail">-</strong>
+            </div>
+          </div>
+
+          <div class="result-actions no-print">
+            <button type="button" class="btn btn-outline-orange" id="recalculate-btn">
+              <i class="fa-solid fa-calculator"></i> Hitung Ulang
+            </button>
+            <button type="button" class="btn btn-primary" id="print-result-btn">
+              <i class="fa-solid fa-print"></i> Cetak Hasil Kelulusan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT PERHITUNGAN -->
+    <section class="card history-section no-print" id="riwayat-section">
+      <div class="history-header">
+        <div>
+          <h2><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Perhitungan</h2>
+          <p>Tersimpan otomatis di browser menggunakan LocalStorage meskipun halaman dimuat ulang.</p>
+        </div>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="clear-all-history-btn">
+          <i class="fa-solid fa-trash-can"></i> Hapus Semua Riwayat
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="history-table" aria-label="Daftar Riwayat Perhitungan Kelulusan">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>NIM / NIS</th>
+              <th>Prodi / Kelas</th>
+              <th>Tugas</th>
+              <th>UTS</th>
+              <th>UAS</th>
+              <th>Praktik</th>
+              <th>Nilai Akhir</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="11" class="empty-history-cell">Belum ada riwayat perhitungan tersimpan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <span><strong>Aplikasi Hitung Kelulusan</strong> &bull; Standar Kelulusan Nilai Akhir &ge; 70</span>
+      <span>&copy; <span id="year"></span> Hak Cipta Dilindungi</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
